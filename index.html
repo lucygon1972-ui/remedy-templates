@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Быстрые шаблоны для Remedy - Казахтелеком</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: #667eea;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .category {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .category h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+            font-size: 1.3em;
+        }
+
+        .template {
+            background: #f8f9fa;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+
+        .template:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            border-color: #667eea;
+        }
+
+        .template-text {
+            font-size: 16px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+            display: none;
+            z-index: 1000;
+            font-size: 16px;
+        }
+
+        .notification.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .categories {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ Быстрые шаблоны для Remedy</h1>
+            <p>Казахтелеком - Сменный инженер</p>
+        </header>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Поиск... (например: бригада, устранено, выехала)">
+        </div>
+
+        <div class="categories" id="categories">
+            <!-- Работа бригад -->
+            <div class="category">
+                <h2>🚛 Работа бригад</h2>
+                
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Бригада выехала на линию</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Бригада занимается устранением</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Бригада на месте</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Бригада завершила работы</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Бригада возвращается</div>
+                </div>
+            </div>
+
+            <!-- Статус устранения -->
+            <div class="category">
+                <h2>🔧 Статус устранения</h2>
+                
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Устранением занимаются специалисты</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Повреждение устранено</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Устранение в процессе</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Устранение запланировано</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Ожидание материалов для устранения</div>
+                </div>
+            </div>
+
+            <!-- Диагностика -->
+            <div class="category">
+                <h2>🔍 Диагностика</h2>
+                
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Диагностика проведена</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Повреждение локализовано</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Проверка линии выполнена</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Оборудование проверено</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Требуется дополнительная диагностика</div>
+                </div>
+            </div>
+
+            <!-- Ожидание -->
+            <div class="category">
+                <h2>⏳ Ожидание</h2>
+                
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Ожидание бригады</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Ожидание запчастей</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Ожидание технического окна</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Ожидание ответа от смежных служб</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Ожидание подтверждения от абонента</div>
+                </div>
+            </div>
+
+            <!-- Решение -->
+            <div class="category">
+                <h2>✅ Решение</h2>
+                
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Проблема решена</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Работоспособность восстановлена</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Услуга предоставлена</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Инцидент закрыт</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Билет закрыт</div>
+                </div>
+            </div>
+
+            <!-- Эскалация -->
+            <div class="category">
+                <h2>⬆️ Эскалация</h2>
+                
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Направлено на уровень 2</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Направлено на уровень 3</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Требуется эскалация</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Критический инцидент</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Требуется срочное вмешательство</div>
+                </div>
+            </div>
+
+            <!-- Работа с абонентами -->
+            <div class="category">
+                <h2>👤 Абоненты</h2>
+                
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Абонент уведомлен</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Связь с абонентом установлена</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Абонент не отвечает</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Назначен визит к абоненту</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Проблема у абонента подтверждена</div>
+                </div>
+            </div>
+
+            <!-- Оборудование -->
+            <div class="category">
+                <h2>🔌 Оборудование</h2>
+                
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Требуется замена оборудования</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Оборудование заменено</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Оборудование в ремонте</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Порт восстановлен</div>
+                </div>
+
+                <div class="template" onclick="copyTemplate(this)">
+                    <div class="template-text">Коммутация выполнена</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">✓ Скопировано!</div>
+
+    <script>
+        function copyTemplate(element) {
+            const text = element.querySelector('.template-text').innerText;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                showNotification();
+            }).catch(err => {
+                console.error('Ошибка копирования:', err);
+                alert('Не удалось скопировать. Пожалуйста, скопируйте вручную.');
+            });
+        }
+
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 1500);
+        }
+
+        // Поиск
+        const searchInput = document.getElementById('searchInput');
+        const templates = document.querySelectorAll('.template');
+
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            
+            templates.forEach(template => {
+                const text = template.querySelector('.template-text').textContent.toLowerCase();
+                const category = template.closest('.category').querySelector('h2').textContent.toLowerCase();
+                
+                if (text.includes(searchTerm) || category.includes(searchTerm)) {
+                    template.style.display = 'block';
+                } else {
+                    template.style.display = 'none';
+                }
+            });
+
+            // Скрываем пустые категории
+            const categories = document.querySelectorAll('.category');
+            categories.forEach(category => {
+                const visibleTemplates = category.querySelectorAll('.template[style="display: block"], .template:not([style*="display: none"])');
+                if (visibleTemplates.length === 0 || (visibleTemplates.length === 1 && visibleTemplates[0].style.display === 'none')) {
+                    category.style.display = 'none';
+                } else {
+                    category.style.display = 'block';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
